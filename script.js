@@ -7,11 +7,13 @@
   const buttons = Array.from(document.querySelectorAll('[data-lang]'));
   translated.forEach(element => { element.dataset.zh = element.textContent; });
   labels.forEach(element => { element.dataset.labelZh = element.getAttribute('aria-label'); });
-  const title = document.querySelector('title');
-  const description = document.querySelector('meta[name="description"]');
-  const metadata = {
-    zh: { title: title.textContent, description: description.content },
-    en: { title: title.dataset.titleEn, description: description.dataset.contentEn }
+  const isUpdates = document.body.dataset.page === 'updates';
+  const descriptions = isUpdates ? {
+    zh: '见微知界 Particle World 的公司动态与研究进展。',
+    en: 'Company news and research updates from Particle World AI.'
+  } : {
+    zh: '见微知界以多模态世界模型和 AI Agent 为核心，构建理解真实环境、预测行动后果并自主完成复杂任务的物理智能系统。',
+    en: 'Particle World builds physical intelligence systems powered by multimodal world models and AI agents, enabling machines to understand the world, predict outcomes, and act autonomously.'
   };
   function setLanguage(language) {
     const lang = englishEnabled && language === 'en' ? 'en' : 'zh';
@@ -21,8 +23,10 @@
     buttons.forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); });
     const heroTranslation = document.querySelector('.hero-translation');
     if (heroTranslation) heroTranslation.lang = lang === 'en' ? 'zh-CN' : 'en';
-    document.title = metadata[lang].title;
-    description.content = metadata[lang].description;
+    document.title = isUpdates
+      ? (lang === 'en' ? 'Updates — Particle World AI' : '动态 — 见微知界 Particle World')
+      : lang === 'en' ? 'Particle World — Extending Physical Intelligence. Indefinitely' : '见微知界 Particle World — 让物理智能，无限延伸';
+    document.querySelector('meta[name="description"]').content = descriptions[lang];
     try { localStorage.setItem('particleworld-language', lang); } catch { /* Storage may be unavailable in private contexts. */ }
   }
   buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));

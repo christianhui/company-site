@@ -5,6 +5,14 @@ import { defineConfig } from 'vite';
 // Relative assets support both a custom domain and GitHub Pages project URLs.
 export default defineConfig({
   base: './',
+  html: {
+    additionalAssetSources: {
+      a: {
+        srcAttributes: ['href'],
+        filter: ({ attributes }) => attributes.class === 'report-figure-link',
+      },
+    },
+  },
   build: {
     rolldownOptions: {
       input: {

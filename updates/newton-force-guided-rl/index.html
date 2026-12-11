@@ -1,151 +1,233 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="见微知界技术报告：在 Newton 中结合双指触觉、世界模型与几何记忆，研究小间隙工件的插入控制。" data-content-en="A Particle World technical report on dual-pad tactile feedback, world models and geometric memory for tight-clearance insertion in Newton.">
+  <meta name="description" content="A Particle World technical report on dual-pad tactile feedback, model-based reinforcement learning, and geometric memory for tight-clearance insertion in Newton.">
   <meta name="theme-color" content="#fefefd">
-  <title data-title-en="Model-Based RL Force-Guided in Newton — Particle World">Model-Based RL Force-Guided in Newton — 见微知界</title>
+  <title>Model-Based RL Force-Guided in Newton — Particle World</title>
   <link rel="icon" type="image/png" href="../../assets/particleworld-mark.png">
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../updates.css">
-  <script type="module" src="../../script.js"></script>
 </head>
-<body class="updates-page report-page" data-page="report">
-  <a class="skip-link" href="#main" data-en="Skip to content">跳至正文</a>
+<body class="updates-page report-page">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header shell">
-    <a class="brand" href="../../" aria-label="Particle World — 首页" data-label-en="Particle World — Home">
+    <a class="brand" href="../../" aria-label="Particle World — Home">
       <span class="brand-art"><img src="../../assets/particleworld-navigation.png" alt="" width="8000" height="4500"></span>
     </a>
     <div class="header-actions">
-      <nav class="page-nav" aria-label="主导航" data-label-en="Main navigation">
-        <a href="../../" data-en="Home">首页</a>
-        <a href="../" data-en="Updates">动态</a>
-      </nav>
-      <nav class="language-switch" aria-label="语言 / Language" hidden>
-        <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../">Updates</a>
       </nav>
     </div>
   </header>
   <main class="updates-main updates-shell" id="main">
     <article aria-labelledby="report-title">
       <header class="report-header">
-        <a class="report-back" href="../"><span aria-hidden="true">←</span> <span data-en="All updates">返回动态</span></a>
-        <p class="publication-meta"><span data-en="Technical report">技术报告</span><time datetime="2026-12">2026.12</time></p>
-        <h1 id="report-title" lang="en">Model-Based RL <span class="publication-no-wrap">Force-Guided</span> in Newton</h1>
-        <p class="report-deck" data-en="Using tactile feedback and a learned world model for tight-clearance insertion">基于双指触觉与世界模型的精密插入</p>
+        <a class="report-back" href="../"><span aria-hidden="true">←</span> All updates</a>
+        <p class="publication-meta"><span>Robotic assembly technical report</span><time datetime="2026-12">December 2026</time></p>
+        <h1 id="report-title">Model-Based RL <span class="publication-no-wrap">Force-Guided</span> in Newton</h1>
+        <p class="report-deck">In tight-clearance insertion, a part can be pressed hard against the socket and still not go in. We use two tactile pads on the gripper so the robot can tell whether the part is resting on the rim or sliding into place.</p>
         <div class="report-actions">
-          <a class="report-download" href="./model-based-rl-force-guided-in-newton.pdf" download><span data-en="Download full report (PDF)">下载完整报告（PDF）</span><span aria-hidden="true">↓</span></a>
-          <span data-en="English · 8 pages">英文 · 8 页</span>
+          <a class="report-download" href="./model-based-rl-force-guided-in-newton.pdf" download>Download report (PDF)<span aria-hidden="true">↓</span></a>
+          <span>8 pages</span>
         </div>
       </header>
 
       <figure class="report-figure report-cover">
-        <img src="./figures/insertion-setup.jpg" alt="左：仿真夹爪将黄色工件移向蓝色插槽。右：实物夹爪与双侧触觉读数。" width="1600" height="584" fetchpriority="high">
-        <figcaption><span class="figure-number" lang="en">FIG. 01</span><span data-en="The keyed workpiece at the socket entrance in Newton (A) and on the hardware rig (B). Each gripper pad is read separately.">带键工件在仿真插槽（A）和实物台架（B）的入口处。夹爪两侧的触觉垫独立读出。</span></figcaption>
+        <a class="report-figure-link" href="./figures/insertion-setup.jpg" aria-label="Open Figure 1 at full size">
+          <img src="./figures/insertion-setup.jpg" alt="The simulated gripper holds a keyed workpiece above a fixed socket (A); the physical rig shows the gripper beside the tactile readout (B)." width="1600" height="584" fetchpriority="high">
+        </a>
+        <figcaption><span class="figure-number">FIG. 01</span><span>The keyed workpiece at the socket entrance, in simulation (A) and on the physical rig (B). Each gripper pad is read separately.</span></figcaption>
       </figure>
 
-      <aside class="report-result" aria-labelledby="report-result-title">
-        <div class="report-result-score">
-          <span class="report-result-value">95.12%</span>
-          <span data-en="Simulation success rate">仿真成功率</span>
-        </div>
-        <div>
-          <h2 id="report-result-title" data-en="3,896 of 4,096 trials seated and held the workpiece">4,096 次仿真中，3,896 次插入并保持成功</h2>
-          <p data-en="Trials started with the workpiece already in the gripper. The bench experiment checked the trend in pad loads, not real-world insertion success.">评测从工件已被夹持开始。实物台架仅验证了触觉载荷变化趋势，没有测量实物插入成功率。</p>
-        </div>
-      </aside>
+      <div class="report-reading">
+        <section class="report-section report-introduction" aria-labelledby="contact-intro-title">
+          <p class="report-section-index">Experimental report / Contact-rich manipulation</p>
+          <h2 id="contact-intro-title">Reading contact from two pads</h2>
+          <p>When the pose estimate is biased, the workpiece can sit on the rim of the socket while the estimate says it is centered. Pushing harder in that state only loads the fixture. Our controller reads the force on each gripper pad together with the motion of the tool, and uses them to decide whether to keep pressing, shift sideways, or unload and try again.</p>
+        </section>
+
+        <aside class="report-result" aria-labelledby="report-result-title">
+          <div class="report-result-score">
+            <span class="report-result-value" aria-hidden="true">95.12%</span>
+            <span aria-hidden="true">Simulation success rate</span>
+          </div>
+          <div>
+            <h2 id="report-result-title">Results at a glance</h2>
+            <p>With noisy pose and force observations, the final policy seated and held the workpiece in 3,896 of 4,096 simulated trials (95.12%). Every trial started with the part already in the gripper and included lifting and transport. In a separate bench test, contact on the right side of the rim raised the vertical tangential load on the right pad, while the left pad showed no comparable increase. The simulation reproduced the same pattern. The bench test did not measure insertion success.</p>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="report-toc" aria-label="Report contents">
+        <a href="#geometry">01 Geometry</a>
+        <a href="#tactile">02 Contact mechanics</a>
+        <a href="#learning">03 Training</a>
+        <a href="#architecture">03A Architecture</a>
+        <a href="#memory">03B Memory</a>
+        <a href="#behavior">04 Behavior</a>
+        <a href="#evaluation">05 Evaluation</a>
+      </nav>
 
       <div class="report-reading">
-        <nav class="report-toc" aria-label="报告目录" data-label-en="Report contents">
-          <a href="#geometry" data-en="Contact geometry">接触几何</a>
-          <a href="#tactile" data-en="Tactile signals">触觉信号</a>
-          <a href="#learning" data-en="World model">世界模型</a>
-          <a href="#memory" data-en="Entry memory">入孔记忆</a>
-          <a href="#evaluation" data-en="Evaluation">评测与边界</a>
-        </nav>
-
         <section class="report-section" id="geometry" aria-labelledby="geometry-title">
-          <p class="report-section-index" lang="en">01 / CONTACT GEOMETRY</p>
-          <h2 id="geometry-title" data-en="From CAD to contact geometry">从 CAD 到接触几何</h2>
-          <p data-en="A pose estimate can look centered while the part is actually resting on the rim. Pushing harder then loads the fixture instead of advancing the part. Accurate collision geometry is the first step: a single convex hull over the socket would seal its cavity.">位姿估计显示工件已对中时，工件仍可能停在孔沿。此时加大压力只会增加夹具载荷，并不会推进插入。碰撞几何是第一道关：若用单一凸包包覆插槽，实际可穿过的孔口会被封住。</p>
+          <p class="report-section-index">01 / Building the asset</p>
+          <h2 id="geometry-title">From CAD to contact geometry</h2>
+          <p>Collision geometry can look right and still put forces in the wrong place. A socket wrapped in a single convex hull has its cavity sealed off, so the solver pushes against a surface the real workpiece should pass through.</p>
           <figure class="report-figure">
-            <img src="./figures/collision-geometry.jpg" alt="带键工件和插槽的碰撞网格，插槽保留孔口和内壁。" width="1600" height="392" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 02</span><span data-en="Collision meshes in their training frames. The dimensions describe overall extents, not insertion clearance.">训练坐标系中的碰撞网格。图中标注的是整体尺寸，不是插入间隙。</span></figcaption>
+            <a class="report-figure-link" href="./figures/collision-geometry.jpg" aria-label="Open Figure 2 at full size">
+              <img src="./figures/collision-geometry.jpg" alt="The separate collision meshes of the keyed workpiece and the socket, including the socket opening and internal walls." width="1600" height="392" loading="lazy">
+            </a>
+            <figcaption><span class="figure-number">FIG. 02</span><span>Collision meshes for this project in their training coordinate frames. Dimensions are overall extents and do not indicate insertion clearance. Views are scaled independently.</span></figcaption>
           </figure>
-          <p data-en="The pipeline checks units, the insertion frame and tool center point, bakes mesh scale before rebuilding the signed distance field (SDF), and verifies inertia, pad frames, drives and materials. The SDF locates contacts; MuJoCo Warp solves robot dynamics and frictional contact. Physics and torque updates run at 960 Hz, with observations at 60 Hz.">导入时核对单位、插入坐标和工具中心点，将缩放应用到顶点后重建有符号距离场（SDF），再检查惯量、触觉垫坐标系、关节驱动和材料。SDF 用于定位接触，MuJoCo Warp 求解机械臂运动与摩擦接触。物理及关节力矩以 960 Hz 更新，控制器以 60 Hz 读取观测。</p>
+          <ol class="report-steps">
+            <li><strong>Set up the insertion frame.</strong> Work in meters and kilograms, and check the up axis, joint zeros and tool center point (TCP) against the assembled fixture. After import, confirm the socket center and insertion axis. If the mesh already carries an axis conversion, applying it again rotates both the contact and its reported direction.</li>
+            <li><strong>Build the collision surfaces separately.</strong> Keep the mouth, internal walls and key in the collision mesh. Apply the mesh scale to the vertices, reset the shape scale to one, then rebuild the signed distance field (SDF). Check a cross-section through the mouth, because a grid too coarse to resolve the clearance cannot be fixed later by tuning friction.</li>
+            <li><strong>Restore the mechanics along with the shape.</strong> Fix the socket and leave the workpiece free in all six degrees of freedom. After merging fixed links, recheck mass, center of mass and inertia about the new origin. Verify both pad frames too, including which physical side each channel refers to.</li>
+            <li><strong>Check the imported drives and materials.</strong> Map joints by name, and disable the built-in position drive on any joint commanded through external torque control. Select the resolver for PhysX-specific USD fields, then read back friction, stiffness and damping. A PhysX contact-detection offset cannot be copied into Newton’s contact gap, because the two are not numerically equivalent.</li>
+            <li><strong>Validate one scene before scaling up.</strong> Test free motion, a suspended grasp, one-sided rim contact and slow entry. Repeat with a smaller time step and compare first contact, penetration and pad loads. In parallel runs, watch contact-buffer capacity, since dropped contacts can make an insertion look easier than it is.</li>
+          </ol>
+          <h3>Simulating contact in Newton</h3>
+          <p>The SDFs locate contact points and surface normals. MuJoCo Warp then solves the Franka FR3 arm’s motion and frictional contact. Joint torques and physics update at 960 Hz, and the controller observes every 16 substeps (60 Hz). GPU parallelism raises throughput but not contact accuracy.</p>
         </section>
 
         <section class="report-section" id="tactile" aria-labelledby="tactile-title">
-          <p class="report-section-index" lang="en">02 / TACTILE SIGNALS</p>
-          <h2 id="tactile-title" data-en="Two pads reveal off-center contact">双指触觉如何识别偏心接触</h2>
-          <p data-en="The pad readings are two three-axis forces, not a wrist force–torque measurement. In a separate 3 N Newton XPBD diagnostic, right-side rim contact produced 2.69 N on the right pad and 0.18 N on the left along the gravity axis. This diagnostic used a different solver from training and did not complete an insertion.">两个触觉垫各提供三轴力，不是腕部六维力/力矩读数。在一次独立的 3 N Newton XPBD 接触诊断中，右侧压住孔沿时，沿重力轴的切向力读数为右垫 2.69 N、左垫 0.18 N。该诊断使用的求解器与训练不同，且未完成插入。</p>
+          <p class="report-section-index">02 / Contact mechanics</p>
+          <h2 id="tactile-title">Off-center loads on the two pads</h2>
+          <p>Each simulated pad is a spring and damper with 8 N of grip preload. Together with orientation-restoring moments, the grasp transmits equal and opposite loads to the part and the arm. Rubber slip and release are not modeled. When the right edge of the part rests on the rim, the socket reaction acts away from the midpoint between the pads, which creates a moment. The two vertical pad forces balance part of it by carrying different loads, while their sum stays nearly constant.</p>
           <figure class="report-figure">
-            <img src="./figures/pad-force-traces.png" alt="偏心下压时，右触觉垫的切向载荷明显高于左触觉垫。" width="1600" height="415" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 03</span><span data-en="Filtered, untared pad forces over the last second of the separate XPBD diagnostic.">独立 XPBD 诊断中最后 1 秒的触觉垫力，已滤波、未去零偏。</span></figcaption>
+            <a class="report-figure-link" href="./figures/pad-force-traces.png" aria-label="Open Figure 3 at full size">
+              <img src="./figures/pad-force-traces.png" alt="The off-center press and its force traces. Mean vertical tangential force is 2.69 N on the right pad and 0.18 N on the left pad." width="1600" height="415" loading="lazy">
+            </a>
+            <figcaption><span class="figure-number">FIG. 03</span><span>A separate 3 N off-center press run with Newton’s XPBD solver. Traces are filtered, untared workpiece-on-pad forces over the last second (960 samples). This was a contact diagnostic. It did not complete an insertion or use the training solver.</span></figcaption>
           </figure>
+          <p><strong>Force balance.</strong> The plotted component is tangential to each pad and parallel to the gravity axis, with upward positive on both pads. The pads therefore push downward on the part. Adding the part’s 0.13 N weight gives an upward socket reaction of about 2.69 + 0.18 + 0.13 = 3.00 N. With the pads 47 mm apart, the load difference contributes about 0.059 N·m of moment, which is half the spacing times the force difference.</p>
           <figure class="report-figure">
-            <img src="./figures/hardware-contact.jpg" alt="硬件台架录像截图：左图标明传感器通道，右图记录工件触碰右侧孔沿。" width="1600" height="507" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 04</span><span data-en="Bench recording stills. Right-side contact raised the corresponding pad load without a comparable rise on the left. The comparison is qualitative.">实物台架录像截图。右侧接触时，右垫的切向载荷上升，左垫无类似增幅。这里只比较变化趋势，不比较载荷绝对值。</span></figcaption>
+            <a class="report-figure-link" href="./figures/hardware-contact.jpg" aria-label="Open Figure 4 at full size">
+              <img src="./figures/hardware-contact.jpg" alt="Bench recording stills. Panel A identifies the right and left pad channels on the monitor. Panel B shows contact on the right side of the socket rim." width="1600" height="507" loading="lazy">
+            </a>
+            <figcaption>
+              <span class="figure-number">FIG. 04</span>
+              <span>Bench recordings with the original annotations translated into English. In A, the left monitor panel shows the physical right pad and the right panel shows the left pad. In B, the workpiece touches the right side of the socket. Green arrows mark the two displays.</span>
+            </figcaption>
+            <p class="report-note">Only the four annotation labels were translated; the bench imagery and force traces are from the source report.</p>
           </figure>
+          <p><strong>Hardware check.</strong> Compared with the suspended grasp, the physical right pad gains vertical tangential load during right-side contact, while the left pad shows no comparable rise. This agrees with the side-to-side trend in simulation. It does not show that the magnitudes are equal, and it does not give a calibrated load ratio between the two rigs.</p>
+          <p class="report-note">The companion hardware video is not included in this release. Figure 4 shows stills from the recording.</p>
         </section>
 
         <section class="report-section" id="learning" aria-labelledby="learning-title">
-          <p class="report-section-index" lang="en">03 / WORLD MODEL</p>
-          <h2 id="learning-title" data-en="Train with predictions; execute with measured forces">用预测辅助训练，用实测力执行</h2>
-          <p data-en="The actor reads noisy poses, tool motion and recent pad forces. It adjusts two lateral targets, an axial target and yaw. The servo slows axial advance as the measured support force approaches its target. No world-model planner runs at execution time.">策略读取带噪声的位姿、工具运动和近期触觉数据，输出两个横向调整、轴向目标和偏航调整。支撑力接近目标时，伺服控制器依据实测力减慢推进。执行时不运行世界模型规划器。</p>
+          <p class="report-section-index">03 / Model-based reinforcement learning</p>
+          <h2 id="learning-title">Learning to act on force</h2>
+          <p>The policy network, which we call the actor, takes in noisy workpiece and socket poses, the motion of the tool, and recent three-axis forces from each pad. These six values are pad forces and should not be read as a wrist force–torque measurement. From these observations the actor outputs small changes to two lateral targets, an axial target and yaw. A servo carries out the motion, using force feedback to slow the downward advance as the measured support force approaches its target.</p>
+          <h3>A world model trained on executed actions</h3>
+          <p>We borrow an idea from SuperMimic, which is to learn a short, differentiable prediction of what an action will do. Two such models are trained on trajectories from Newton. Given recent observations and a proposed action, each model predicts five future samples spanning 0.5 s. One head, the observation head, predicts what the sensors will report next. A separate state head predicts motion and pad forces, which we use to score insertion progress and overload. The training targets for the state head leave out frame-to-frame jitter but keep the fixed pose bias of each trial.</p>
+          <p>Both heads predict all six force channels. A model can predict free motion accurately and still miss the first rise in load, so in the training loss we weight contact-onset samples eight times more heavily than ordinary free-motion samples.</p>
+          <h3 id="training-signals-title">Two training signals for the actor</h3>
+          <table class="report-table report-table-text" aria-labelledby="training-signals-title">
+            <thead><tr><th scope="col">Training signal</th><th scope="col">Effect on the policy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Executed Newton trials (PPO)</th><td>Proximal policy optimization, using returns from actions that were actually executed. This is the main policy update.</td></tr>
+              <tr><th scope="row">Short model predictions (SVG)</th><td>A stochastic value gradient that follows the predicted reward through two half-second actions. It is applied only when prediction errors pass our checks, and its norm is capped at 25% of the PPO gradient norm.</td></tr>
+            </tbody>
+          </table>
+          <h3>Handling model uncertainty</h3>
+          <p>The two models sometimes disagree about whether a given move will bring the key past the rim. When they do, we discount the predicted reward, so the actor is not trained to exploit a contact the models are unsure about. We also roll the models forward for only one second, which limits how far an error in the first predicted force can propagate.</p>
+          <p>As an example, a small lateral correction earns a higher predicted reward if it leads to forward travel without overload. The model provides a gradient for that change, and executed trials remain the main test of whether it works. No world-model planner runs at execution time. During training, gradients pass through the learned models and never through Newton’s contact solver.</p>
+        </section>
+
+        <section class="report-section" id="architecture" aria-labelledby="architecture-title">
+          <p class="report-section-index">03A / Model architecture</p>
+          <h2 id="architecture-title">Predicting pad forces</h2>
+          <p>The v9 policy we evaluated acts on measured force. It never relies on a prediction to tell what it is currently feeling. Prediction is used only during training, where two world models estimate how the left and right pad forces would change under a proposed action. This matters most at the rim, where a small shift can either relieve the load or increase it.</p>
           <figure class="report-figure">
-            <img src="./figures/world-model.png" alt="策略执行读取传感器数据；训练时两个世界模型各用观测头更新策略状态、用物理状态头计算奖励。" width="1536" height="728" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 05</span><span data-en="Both heads forecast six pad-force components at five future keyframes. The observation head advances memory; the physical-state head supplies the reward.">两个预测头都在未来 5 个关键帧预测 6 个力分量。观测头更新记忆，物理状态头为奖励计算提供输入。</span></figcaption>
+            <a class="report-figure-link" href="./figures/world-model.png" aria-label="Open Figure 5 at full size">
+              <img src="./figures/world-model.png" alt="The execution path runs from sensor history through the policy state to the actor and servo. In training only, each world model splits into an observation head for the next policy state and a physical-state head for predicted reward." width="1536" height="728" loading="lazy">
+            </a>
+            <figcaption><span class="figure-number">FIG. 05</span><span>The policy state includes the pose estimate and the entry record described in <a href="#entry-memory-figure">Figure 6</a>. During training, each head predicts three force components per pad at every keyframe.</span></figcaption>
           </figure>
-          <p data-en="Executed Newton trajectories provide the main PPO update. Two learned models forecast 0.5 s per action, and contact-onset samples carry eight times the weight of free-motion samples. A gated stochastic value gradient from two predicted actions supplements PPO, capped at 25% of the PPO gradient norm. When the models disagree, the predicted reward is discounted. Gradients do not pass through Newton’s contact solver.">Newton 实际执行的轨迹提供主要的 PPO 更新。两个世界模型分别预测每个动作之后 0.5 秒的变化，初次接触样本的权重是自由运动样本的 8 倍。仅在预测误差通过检查时，才用两步预测得到的随机价值梯度（SVG）辅助训练，且梯度范数不超过 PPO 的 25%。两模型不一致时下调预测奖励；梯度不穿过 Newton 接触求解器。</p>
+          <h3>Predicting changes in force</h3>
+          <p>Each world model has two separate feedforward networks, each with two 256-unit hidden layers. Instead of a contact label, both output a six-component change from the current pad forces at each future keyframe. The five forecasts are all relative to the same starting reading and are not increments added in sequence. The action has four components: two lateral adjustments, an axial target and yaw.</p>
+          <h3>Separate heads for memory and reward</h3>
+          <p>The observation head takes the socket-relative policy features, the action, and six measured-minus-filtered position differences for the part and socket. It is trained on the sensor frames actually recorded, at 0.1 s intervals. The physical-state head takes the policy state and the action. Its current-time estimate is computed with the action input set to zero, because a proposed move cannot change a load that already exists. Its targets leave out per-frame jitter but keep the episode’s position bias.</p>
+          <p>Both heads are supervised on all 43 channels, with an additional loss on the six force channels. In two-step imagined rollouts, the predicted sensor readings advance the memory and the physical-state head supplies the reward. When the models disagree on position or force, the predicted return is lowered.</p>
+          <p class="report-note"><strong>Implementation references in the source report:</strong> World-model heads and force loss; two-step actor update; interactive architecture. Private code and the companion interactive page are not linked on this site.</p>
         </section>
 
         <section class="report-section" id="memory" aria-labelledby="memory-title">
-          <p class="report-section-index" lang="en">04 / ENTRY MEMORY</p>
-          <h2 id="memory-title" data-en="Remember the pose that allowed entry">记住真正进入插槽的位姿</h2>
-          <p data-en="Eight recent dual-pad force samples and the observed tool pose refine the workpiece estimate. A 15 Hz GRU estimates relative X, Y and yaw bias before entry. After the part advances more than 4 mm below first supported contact, the controller records a single entry pose and narrows lateral correction to ±1 mm per axis, versus ±5 mm before entry.">控制器结合最近 8 次双垫力采样和工具位姿修正工件位置估计。入孔前，15 Hz 的 GRU 估计相对 X、Y 和偏航偏差；工件从首次受支撑接触的位置下降超过 4 mm 后，控制器记录这次入孔的位姿，将横向修正范围由每轴 ±5 mm 收窄到 ±1 mm。</p>
-          <figure class="report-figure">
-            <img src="./figures/entry-memory.png" alt="GRU 更新入孔前搜索中心；检测到实际进入后，控制器保存一次相对位姿。" width="1536" height="450" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 06</span><span data-en="The GRU recenters the search; the entry detector stores one pose for the current attempt, not a map of the slot.">GRU 修正搜索中心；入孔检测只为当前尝试保存一个位姿，不建插槽地图。</span></figcaption>
+          <p class="report-section-index">03B / Geometric memory</p>
+          <h2 id="memory-title">Remembering the entry pose</h2>
+          <p>The same pad load can occur when the part is on the rim and after it has entered. Before entry, the controller estimates the alignment error. After entry, it remembers the pose that allowed the part to advance. It keeps this single pose and does not build a map of the slot.</p>
+          <p><strong>Estimating the part position.</strong> The controller estimates where the part is by combining the mean of the last eight samples of the two pad-force vectors with the observed tool pose and the simulated grasp geometry and stiffness. The result refines the controller’s input. It does not store an entry location, and it leaves the actor’s raw sensor history untouched.</p>
+          <p><strong>Centering the search.</strong> A gated recurrent unit (GRU) runs at 15 Hz, combining its previous 128-value state with new pose, force and timing information. Its three outputs estimate the bias in the observed workpiece-to-slot X, Y and yaw. The controller smooths this estimate and shifts the center of the search to compensate.</p>
+          <p><strong>Recording the entry pose.</strong> At the first supported contact, the controller saves the observed relative height, z₀. Once the part has moved more than 4 mm below z₀, it records the current workpiece-to-slot X, Y and yaw. These values are estimated offsets rather than the true slot center. They stay fixed while the part advances.</p>
+          <figure class="report-figure" id="entry-memory-figure">
+            <a class="report-figure-link" href="./figures/entry-memory.png" aria-label="Open Figure 6 at full size">
+              <img src="./figures/entry-memory.png" alt="Before entry, the GRU updates the search reference. At entry, the controller latches a single pose after detecting downward travel from the first supported contact." width="1536" height="450" loading="lazy">
+            </a>
+            <figcaption><span class="figure-number">FIG. 06</span><span>The GRU updates the search reference, and the entry detector writes a single pose for the current attempt. The replay image is included to show the task and is not a measurement of either memory.</span></figcaption>
           </figure>
-          <p data-en="On a stall under load, the controller can lift and wait for contact to clear before resuming lateral and yaw search. The actor learns corrections within these hand-engineered search and recovery rules.">停滞且仍受力时，控制器可以先上提卸载，待接触解除后再恢复横向与偏航搜索。策略在人工定义的搜索与恢复规则内学习目标修正。</p>
+          <h3>Using the stored pose</h3>
+          <p>The actor reads 187 features, which include the GRU state, its three corrections and the contact record. After entry, the servo switches to the recorded X, Y and yaw as its reference. The actor can still adjust that reference, but its lateral offset is limited to ±1 mm per axis, compared with ±5 mm for the target controller before entry. If a stall triggers a withdrawal, the old entry pose is cleared only once the part has risen 4 mm above z₀ and the pad load has dropped to 1.5 N or less.</p>
+          <p>During training, the world model predicts sensor readings. It does not predict a target pose to remember. The predicted observation sequence is passed through the same GRU and contact rules to build the next policy state. The 32-frame raw history is carried separately, and the actor does not read it as a flat vector.</p>
+          <p class="report-note"><strong>Code references at <code>ad168a0</code> in the source report:</strong> Policy-state layout; GRU updates; rollout memory; entry and retry; servo reference; interactive detail. Private code and the companion interactive page are not linked on this site.</p>
+        </section>
+
+        <section class="report-section" id="behavior" aria-labelledby="behavior-title">
+          <p class="report-section-index">04 / Observed behavior</p>
+          <h2 id="behavior-title">From rim contact to seated insertion</h2>
+          <p>Averaging positions suppresses frame-to-frame jitter, but it cannot remove an offset that lasts for a whole trial. The final controller therefore refines its workpiece position estimate using the eight most recent samples of the two pad forces, the observed TCP pose, and the known grasp geometry and compliance. This does not move the simulated part, and the actor is never given the true pose.</p>
           <figure class="report-figure">
-            <img src="./figures/insertion-timeline.jpg" alt="一次仿真回放的三个阶段：工件停在孔沿、对齐并进入插槽、插入到位并保持。" width="1500" height="497" loading="lazy">
-            <figcaption><span class="figure-number" lang="en">FIG. 07</span><span data-en="Illustrative replay from an earlier recovery policy: rim contact, entry and seated hold. It is not part of the final benchmark.">较早恢复策略的示例回放：接触孔沿、进入插槽、插入并保持。不计入最终评测。</span></figcaption>
+            <a class="report-figure-link" href="./figures/insertion-timeline.jpg" aria-label="Open Figure 7 at full size">
+              <img src="./figures/insertion-timeline.jpg" alt="Three frames from a simulated replay show the workpiece resting on the rim, entering the slot, and reaching seated hold." width="1500" height="497" loading="lazy">
+            </a>
+            <figcaption><span class="figure-number">FIG. 07</span><span>A successful simulated episode from an earlier recovery policy (checkpoint 8, episode 10). The timeline is shown to illustrate the behavior. It is not one of the trials in the final 4,096-episode benchmark.</span></figcaption>
           </figure>
+          <p class="report-note">The companion replay video is not included in this release. Figure 7 shows three frames from the replay.</p>
+          <p><strong>32–42 s:</strong> the part rests on the rim. The gripper is pressing, but the depth stays close to 0.4 mm. The controller limits the axial load while the actor adjusts the lateral and yaw targets within a bounded search. At 42 s the lateral error is still 2.67 mm.</p>
+          <p><strong>42–44 s:</strong> the part aligns and begins to enter. The lateral error drops to 0.53 mm and the depth increases from 0.46 to 3.08 mm. Seeing both changes together is what separates a real entry from simply pressing harder against the rim.</p>
+          <p><strong>44–51.65 s:</strong> the part travels down the slot. The depth reaches 13.20 mm at 46 s and 41.61 mm at the end, and the seated-hold check passes. Success is confirmed by the final depth, pose and hold time. The load trace on its own would not be enough.</p>
+          <h3>Recovering from a stall</h3>
+          <p>In the final controller, once entry has been detected and the part is near the target, the commanded axial load is 1.4–2.0 N, which is below the 2.5 N relief trigger. If the part stays stalled under load, the controller can trigger a lift. The lateral and yaw search pauses until contact clears and then resumes. The actor learns its target corrections within these search and recovery rules. The rules themselves were engineered by hand.</p>
         </section>
 
         <section class="report-section" id="evaluation" aria-labelledby="evaluation-title">
-          <p class="report-section-index" lang="en">05 / EVALUATION</p>
-          <h2 id="evaluation-title" data-en="Evaluation and limits">评测结果与适用边界</h2>
-          <p data-en="The frozen v9 policy (checkpoint 18) was evaluated with a new seed. The robot started with the workpiece held 3 cm above the table, then had 90 s to lift it to 25–35 cm, transport it, seat it and hold for 0.5 s. Success also required lateral and axial errors below 1.5 mm, orientation error below 3°, and checks for penetration and unintended contact to pass.">冻结 v9 策略（checkpoint 18），更换随机种子后评测。工件起始已被夹持，距桌面 3 cm；机械臂需在 90 秒内抬升至 25–35 cm、搬运、插入并保持 0.5 秒。成功还要求横向与轴向误差均小于 1.5 mm、姿态误差小于 3°，且穿透和非预期接触检查通过。</p>
-          <table class="report-table">
-            <caption data-en="Independent simulation evaluation">独立仿真评测</caption>
-            <thead><tr><th scope="col" data-en="Outcome">结果</th><th scope="col" data-en="Trials">次数</th><th scope="col" data-en="Share">占比</th></tr></thead>
+          <p class="report-section-index">05 / Evaluation</p>
+          <h2 id="evaluation-title">Results in 4,096 simulated trials</h2>
+          <p>We froze the selected policy (v9, checkpoint 18) and evaluated it with a new random seed. Each trial started with the workpiece already held in the gripper, 3 cm above the table. From there the robot had to lift it to 25–35 cm above the table, transport it, seat it, and hold it in place for 0.5 s, all within 90 s.</p>
+          <table class="report-table report-table-results">
+            <caption>Outcome on independent simulation trials</caption>
+            <thead><tr><th scope="col">Outcome</th><th scope="col">Episodes</th><th scope="col">Share</th></tr></thead>
             <tbody>
-              <tr class="report-table-highlight"><th scope="row" data-en="Seated and held">插入并保持</th><td>3,896</td><td>95.12%</td></tr>
-              <tr><th scope="row" data-en="Safety termination">安全终止</th><td>41</td><td>1.00%</td></tr>
-              <tr><th scope="row" data-en="Timed out">超时</th><td>159</td><td>3.88%</td></tr>
+              <tr class="report-table-highlight"><th scope="row">Seated and held</th><td>3,896</td><td>95.12%</td></tr>
+              <tr><th scope="row">Safety termination</th><td>41</td><td>1.00%</td></tr>
+              <tr><th scope="row">Timed out</th><td>159</td><td>3.88%</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row" data-en="Total">合计</th><td>4,096</td><td>100%</td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total</th><td>4,096</td><td>100%</td></tr></tfoot>
           </table>
-          <p data-en="The benchmark includes framewise position noise (σ = 1.5 mm), a per-trial fixed position bias (σ = 2 mm), orientation noise (σ = 2°), force noise (σ = 0.2 N per channel) and tool-position noise (σ = 0.2 mm). Timeouts account for most failures, but a timeout alone does not establish a jam.">评测包含逐帧位置噪声（σ = 1.5 mm）、回合内固定位置偏差（σ = 2 mm）、逐帧姿态噪声（σ = 2°）、每通道力噪声（σ = 0.2 N）和工具位置噪声（σ = 0.2 mm）。多数失败为超时，但仅凭超时不能判定发生卡死。</p>
-          <h3 data-en="Stress tests and transfer limits">扰动测试与迁移边界</h3>
-          <p data-en="In a separate matched-start stress test (512 trials per setting), success was 485/512 (94.73%) at the original noise level, 476/512 (92.97%) with added force-sensor errors, and 218/512 (42.58%) with added visual pose errors. Tactile feedback did not compensate for the larger pose errors. The stress tests are not included in the headline benchmark.">另做了匹配初始条件的扰动测试，每种设置 512 次：原始噪声下成功 485 次（94.73%），额外加入力传感器误差后成功 476 次（92.97%），额外加入视觉位姿误差后成功 218 次（42.58%）。触觉并未弥补更大的位姿误差。这组结果不计入上表。</p>
-          <p data-en="The hardware test establishes a side-to-side load trend only. Verifying force magnitudes requires calibrated pad axes and synchronized force and depth logs. Verifying policy transfer requires repeated physical insertion trials.">硬件实验只观察了两侧载荷变化趋势。校验载荷量值需要标定触觉垫坐标轴并同步记录力与深度；验证策略迁移则需要重复进行实物插入实验。</p>
+          <h3>Noise model and success criteria</h3>
+          <p>Pose observations carried per-frame position noise (σ = 1.5 mm), a position bias held fixed within each trial (σ = 2 mm), and per-frame orientation noise (σ = 2°). Each force channel had 0.2 N of noise and the TCP position had 0.2 mm (both σ). The sampled biases were hidden from the actor. A trial counted as seated only if the lateral and axial errors were below 1.5 mm, the orientation error was below 3°, and the checks for penetration and unintended contact passed.</p>
+          <h3>Limits of the result</h3>
+          <p>Of the 200 failures, 159 were timeouts. A timeout by itself does not tell us that the part jammed. We also ran a separate stress test with the same frozen policy, using 512 matched starting conditions per setting. The success rate was 485/512 (94.73%) at the original noise level, 476/512 (92.97%) with added force-sensor offset, gain error and noise, and 218/512 (42.58%) with added visual pose errors. These tests were run separately and are not counted in the headline score.</p>
+          <p>In that test, tactile feedback did not make up for the larger pose errors. The next hardware comparison is to repeat left- and right-side contacts at known offsets, with calibrated pad axes and synchronized force and depth logs. That experiment would test the load magnitudes. Measuring how well the policy itself transfers would require repeated physical insertion trials.</p>
+          <h3>Methods and evidence</h3>
+          <ul class="report-references">
+            <li><strong>Newton Physics:</strong> <a href="https://newton-physics.github.io/newton/latest/concepts/collisions.html">Collision detection</a>, <a href="https://newton-physics.github.io/newton/latest/concepts/usd_parsing.html">USD import</a>, <a href="https://newton-physics.github.io/newton/latest/solvers/mujoco.html">MuJoCo solver</a>.</li>
+            <li><strong>World-model reference:</strong> <a href="https://arxiv.org/abs/2610.28480">SuperMimic (2026)</a>.</li>
+            <li><strong>Project records:</strong> 3 N pad-force log and bench recording; recovery-policy replay; frozen-policy validation and matched-start disturbance tests (November 2026).</li>
+          </ul>
         </section>
 
         <footer class="report-end">
-          <p data-en="This web version is an overview. The full English report includes the force-balance derivation, model architecture and evaluation protocol.">网页为报告导读。完整英文报告包含力平衡推导、模型结构与评测协议。</p>
-          <a class="report-download" href="./model-based-rl-force-guided-in-newton.pdf" download><span data-en="Download full report (PDF)">下载完整报告（PDF）</span><span aria-hidden="true">↓</span></a>
+          <a class="report-download" href="./model-based-rl-force-guided-in-newton.pdf" download>Download report (PDF)<span aria-hidden="true">↓</span></a>
         </footer>
       </div>
     </article>
   </main>
-  <footer class="updates-footer updates-shell"><span data-en="Particle World AI">见微知界（上海）智能科技有限公司 · Particle World</span> <span class="updates-copyright">© <span id="year">2026</span></span></footer>
+  <footer class="updates-footer updates-shell">Particle World <span class="updates-copyright">© 2026</span></footer>
 </body>
 </html>
