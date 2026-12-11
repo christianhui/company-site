@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="见微知界 Particle World 的公司动态与研究进展。">
+  <meta name="description" content="见微知界 Particle World 的公司动态与研究进展。" data-content-en="Company news and research updates from Particle World AI.">
   <meta name="theme-color" content="#fefefd">
-  <title>动态 — 见微知界 Particle World</title>
+  <title data-title-en="Updates — Particle World AI">动态 — 见微知界 Particle World</title>
   <link rel="icon" type="image/png" href="../assets/particleworld-mark.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./updates.css">
   <script type="module" src="../script.js"></script>
 </head>
 <body class="updates-page" data-page="updates">
@@ -31,11 +32,18 @@
   </header>
   <main class="updates-main updates-shell" id="main">
     <h1 class="updates-page-title" data-en="Updates">动态</h1>
-    <a class="updates-back" href="../" data-en="Back to home">返回首页</a>
-    <section class="updates-empty" aria-labelledby="updates-empty-title">
-      <h2 id="updates-empty-title" data-en="More to come.">新的进展，敬请期待。</h2>
-      <p data-en="We’ll share company news and research updates here.">我们将在这里分享公司动态与研究进展。</p>
-    </section>
+    <p class="updates-intro" data-en="Company news and research updates from Particle World.">见微知界的公司动态与研究进展。</p>
+    <article class="update-entry" aria-labelledby="newton-report-title">
+      <a class="update-entry-link" href="./newton-force-guided-rl/">
+        <div class="update-entry-copy">
+          <p class="publication-meta"><time datetime="2026-12">2026.12</time><span data-en="Technical report">技术报告</span></p>
+          <h2 id="newton-report-title" lang="en">Model-Based RL <span class="publication-no-wrap">Force-Guided</span> in Newton</h2>
+          <p class="update-summary" data-en="Using dual-pad tactile feedback and a learned world model for tight-clearance robotic insertion.">在 Newton 中结合双指触觉与学习得到的世界模型，研究小间隙工件的插入控制。</p>
+          <span class="update-entry-cta"><span data-en="Read the report">阅读报告</span><span aria-hidden="true">↗</span></span>
+        </div>
+        <img src="./newton-force-guided-rl/figures/insertion-setup.jpg" alt="" width="1600" height="584">
+      </a>
+    </article>
   </main>
   <footer class="updates-footer updates-shell"><span data-en="Particle World AI">见微知界（上海）智能科技有限公司 · Particle World</span> <span class="updates-copyright">© <span id="year">2026</span></span></footer>
 </body>

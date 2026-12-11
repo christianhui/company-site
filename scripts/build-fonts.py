@@ -23,7 +23,7 @@ class PageText(HTMLParser):
 
 page = PageText()
 for html_file in [ROOT / 'index.html', *sorted((ROOT / 'updates').rglob('*.html'))]:
-    page.feed(html_file.read_text())
+    page.feed(html_file.read_text(encoding='utf-8'))
 text = ''.join(sorted(set(''.join(page.parts) + ''.join(chr(c) for c in range(32,127)) + '©·—’–')))
 fonts = [
     ('noto-serif-sc', 'PW Noto Serif SC', 'notoserifsc/NotoSerifSC%5Bwght%5D.ttf', {'wght': 400}),
@@ -51,5 +51,5 @@ for slug, family, remote, axes in fonts:
     font.flavor = 'woff2'
     font.save(OUT / (slug + '.woff2'))
     css.append('@font-face {\n  font-family: "%s";\n  src: url("./%s.woff2") format("woff2");\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n}' % (family, slug))
-(OUT / 'fonts.css').write_text('\n\n'.join(css) + '\n')
+(OUT / 'fonts.css').write_text('\n\n'.join(css) + '\n', encoding='utf-8')
 print('Built WOFF2 subsets:', ', '.join(f'{p.name}: {p.stat().st_size:,} bytes' for p in OUT.glob('*.woff2')))
