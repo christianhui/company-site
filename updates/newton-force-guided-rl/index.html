@@ -30,7 +30,7 @@
         <a class="report-back" href="../"><span aria-hidden="true">←</span> All updates</a>
         <p class="publication-meta"><span>Robotic assembly technical report</span><time datetime="2026-12">December 2026</time></p>
         <h1 id="report-title">Model-Based RL <span class="publication-no-wrap">Force-Guided</span> in Newton</h1>
-        <p class="report-deck">In tight-clearance insertion, a part can be pressed hard against the socket and still not go in. We use two tactile pads on the gripper so the robot can tell whether the part is resting on the rim or sliding into place.</p>
+        <p class="report-deck">In tight-clearance insertion, a part can press against the socket without entering it. We combine force readings from two gripper pads with a memory of the estimated entry pose to guide the part into place.</p>
         <div class="report-actions">
           <a class="report-download" href="./model-based-rl-force-guided-in-newton.pdf" download>Download report (PDF)<span aria-hidden="true">↓</span></a>
           <span>8 pages</span>
@@ -47,8 +47,10 @@
       <div class="report-reading">
         <section class="report-section report-introduction" aria-labelledby="contact-intro-title">
           <p class="report-section-index">Experimental report / Contact-rich manipulation</p>
-          <h2 id="contact-intro-title">Reading contact from two pads</h2>
-          <p>When the pose estimate is biased, the workpiece can sit on the rim of the socket while the estimate says it is centered. Pushing harder in that state only loads the fixture. Our controller reads the force on each gripper pad together with the motion of the tool, and uses them to decide whether to keep pressing, shift sideways, or unload and try again.</p>
+          <h2 id="contact-intro-title">Background</h2>
+          <p>Contact-dependent assembly remains hard to automate: a part can be pressed against the socket and still not enter, and the same pad load can occur on the rim and after entry. Vision narrows the uncertainty but cannot resolve it at the moment of insertion. This report examines two additions that address it: contact sensing at the fingers, and a record of where the part was when it last moved.</p>
+          <p>Model-based reinforcement learning offers an efficient way to use such signals. <a href="https://arxiv.org/abs/2610.28480">SuperMimic (2026)</a> fits one differentiable world model to simulator transitions and backpropagates through short imagined rollouts, reporting humanoid whole-body tracking with far fewer GPU-hours than a model-free PPO baseline. We borrow the idea, not the setting: our task is fine manipulation with an arm and a gripper, where the informative observation is the force on two pads. We therefore added a force–tactile module, with three components read separately from each pad, and adapted the observation space, reward and contact events. The SuperMimic policy, network and reported results are not reused.</p>
+          <p>A memory module of our own handles the ambiguity that remains. A 15 Hz GRU estimates the lateral and yaw bias between part and slot and shifts the search centre; once the part is supported and has descended more than 4 mm from the first supported contact, the controller records the estimated entry pose as the servo reference, with a tighter ±1 mm lateral limit, and clears it only after a withdrawal clears contact. All success figures below come from simulation; the bench test checks the direction of the pad-load change, not insertion success.</p>
         </section>
 
         <aside class="report-result" aria-labelledby="report-result-title">
