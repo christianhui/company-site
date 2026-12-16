@@ -1,7 +1,5 @@
 (() => {
-  // Enable after the English copy is approved. Translations remain in the HTML.
-  const englishEnabled = false;
-  document.querySelectorAll(".language-switch").forEach(nav => { nav.hidden = !englishEnabled; });
+  document.querySelectorAll(".language-switch").forEach(nav => { nav.hidden = false; });
   const translated = Array.from(document.querySelectorAll('[data-en]'));
   const labels = Array.from(document.querySelectorAll('[data-label-en]'));
   const buttons = Array.from(document.querySelectorAll('[data-lang]'));
@@ -16,7 +14,7 @@
     en: 'Particle World builds physical intelligence systems powered by multimodal world models and AI agents, enabling machines to understand the world, predict outcomes, and act autonomously.'
   };
   function setLanguage(language) {
-    const lang = englishEnabled && language === 'en' ? 'en' : 'zh';
+    const lang = language === 'en' ? 'en' : 'zh';
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     translated.forEach(element => { element.textContent = element.dataset[lang]; });
     labels.forEach(element => { element.setAttribute('aria-label', element.dataset[lang === 'en' ? 'labelEn' : 'labelZh']); });

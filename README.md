@@ -47,7 +47,7 @@ python3 -m venv .font-venv
 
 This downloads original open-source fonts from the Google Fonts repository into a temporary cache, preserves license files, and writes renamed WOFF2 subsets. Redistribution licenses are in `assets/fonts/OFL-*.txt`.
 
-The homepage uses Chinese by default; its English switch remains disabled via `englishEnabled` in `script.js`. The Updates index and report are English and do not use the homepage language script. All pages are readable without JavaScript.
+The homepage defaults to Chinese. Its header switches between Chinese and English, and the selected language is saved in local storage. The Updates index and report are in English and do not load the homepage language script. All pages are readable without JavaScript.
 
 ## Updates
 
