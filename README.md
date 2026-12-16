@@ -47,7 +47,7 @@ python3 -m venv .font-venv
 
 This downloads original open-source fonts from the Google Fonts repository into a temporary cache, preserves license files, and writes renamed WOFF2 subsets. Redistribution licenses are in `assets/fonts/OFL-*.txt`.
 
-English is currently disabled via `englishEnabled` in `script.js`; all translations remain in the HTML for later review. Chinese is saved in local storage. Without JavaScript the full Chinese page and navigation links remain available.
+The header switches between Chinese and English. The site defaults to Chinese and saves the selected language in local storage. Without JavaScript the full Chinese page and navigation links remain available.
 
 ## Updates
 
