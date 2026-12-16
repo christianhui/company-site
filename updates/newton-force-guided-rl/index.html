@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A Particle World technical report on dual-pad tactile feedback, model-based reinforcement learning, and geometric memory for tight-clearance insertion in Newton.">
+  <meta name="author" content="徐旭辉">
   <meta name="theme-color" content="#fefefd">
   <title>Model-Based RL Force-Guided in Newton — Particle World</title>
   <link rel="icon" type="image/png" href="../../assets/particleworld-mark.png">
@@ -28,7 +29,7 @@
     <article aria-labelledby="report-title">
       <header class="report-header">
         <a class="report-back" href="../"><span aria-hidden="true">←</span> All updates</a>
-        <p class="publication-meta"><span>Robotic assembly technical report</span><time datetime="2026-12">December 2026</time></p>
+        <p class="publication-meta"><span>Robotic assembly technical report</span><time datetime="2026-11">November 2026</time><span>By <span lang="zh-CN">徐旭辉</span></span></p>
         <h1 id="report-title">Model-Based RL <span class="publication-no-wrap">Force-Guided</span> in Newton</h1>
         <p class="report-deck">In tight-clearance insertion, a part can press against the socket without entering it. We combine force readings from two gripper pads with a memory of the estimated entry pose to guide the part into place.</p>
         <div class="report-actions">
@@ -116,7 +117,7 @@
               <span class="figure-number">FIG. 04</span>
               <span>Bench recordings with the original annotations translated into English. In A, the left monitor panel shows the physical right pad and the right panel shows the left pad. In B, the workpiece touches the right side of the socket. Green arrows mark the two displays.</span>
             </figcaption>
-            <p class="report-note">Only the four annotation labels were translated; the bench imagery and force traces are from the source report.</p>
+            <p class="report-note">The areas behind the playback icons were restored using nearby frames from the same bench recording.</p>
           </figure>
           <p><strong>Hardware check.</strong> Compared with the suspended grasp, the physical right pad gains vertical tangential load during right-side contact, while the left pad shows no comparable rise. This agrees with the side-to-side trend in simulation. It does not show that the magnitudes are equal, and it does not give a calibrated load ratio between the two rigs.</p>
           <p class="report-note">The companion hardware video is not included in this release. Figure 4 shows stills from the recording.</p>
